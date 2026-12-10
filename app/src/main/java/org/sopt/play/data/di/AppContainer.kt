@@ -1,4 +1,4 @@
-package org.sopt.play.core.di
+package org.sopt.play.data.di
 
 import android.content.Context
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory

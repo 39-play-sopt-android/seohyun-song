@@ -14,8 +14,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.sopt.play.core.di.appContainer
 import org.sopt.play.data.repository.AuthRepository
+import org.sopt.play.presentation.di.appContainer
 
 class RegisterViewModel(
     private val authRepository: AuthRepository,

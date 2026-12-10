@@ -21,10 +21,10 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.sopt.play.core.di.appContainer
 import org.sopt.play.data.remote.serverMessage
 import org.sopt.play.data.repository.AuthRepository
 import org.sopt.play.data.repository.PostRepository
+import org.sopt.play.presentation.di.appContainer
 import org.sopt.play.presentation.posts.model.PostSheetMode.Create
 import org.sopt.play.presentation.posts.model.PostSheetMode.Edit
 import org.sopt.play.presentation.posts.model.toUiModel
