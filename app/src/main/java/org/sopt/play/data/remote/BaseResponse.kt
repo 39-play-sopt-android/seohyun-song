@@ -11,5 +11,11 @@ data class BaseResponse<T>(
     @SerialName("data") val data: T? = null,
 )
 
-fun <T> BaseResponse<T>.requireData(): T =
-    data ?: error(message.ifBlank { "response data is null" })
+fun BaseResponse<*>.requireSuccess() {
+    if (!isSuccess) throw ServerResponseException(code = code, message = message)
+}
+
+fun <T> BaseResponse<T>.requireData(): T {
+    requireSuccess()
+    return data ?: throw ServerResponseException(code = code, message = "응답 데이터가 비어 있어요.")
+}

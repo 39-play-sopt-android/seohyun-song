@@ -5,7 +5,9 @@ import org.sopt.play.core.util.suspendRunCatching
 import org.sopt.play.data.local.UserLocalDataSource
 import org.sopt.play.data.remote.dto.request.CreatePostRequestDto
 import org.sopt.play.data.remote.dto.request.UpdatePostRequestDto
+import org.sopt.play.data.remote.dto.response.PostSliceResponseDto
 import org.sopt.play.data.remote.requireData
+import org.sopt.play.data.remote.requireSuccess
 import org.sopt.play.data.remote.service.PostService
 
 class PostRepositoryImpl(
@@ -13,28 +15,25 @@ class PostRepositoryImpl(
     private val userLocalDataSource: UserLocalDataSource,
 ) : PostRepository {
 
-    override suspend fun getPosts(keyword: String?, cursor: Long?) =
+    override suspend fun getPosts(keyword: String?, cursor: Long?): Result<PostSliceResponseDto> =
         suspendRunCatching {
             postService.getPosts(keyword = keyword, cursor = cursor).requireData()
         }
 
-    override suspend fun createPost(title: String, content: String) =
+    override suspend fun createPost(title: String, content: String): Result<Unit> =
         suspendRunCatching {
             val author = userLocalDataSource.registeredName.first()
                 ?: error("저장된 이름이 없어요.")
-            postService.createPost(CreatePostRequestDto(title, content, author))
-            Unit
+            postService.createPost(CreatePostRequestDto(title, content, author)).requireSuccess()
         }
 
-    override suspend fun updatePost(postId: Long, title: String, content: String) =
+    override suspend fun updatePost(postId: Long, title: String, content: String): Result<Unit> =
         suspendRunCatching {
-            postService.updatePost(postId, UpdatePostRequestDto(title, content))
-            Unit
+            postService.updatePost(postId, UpdatePostRequestDto(title, content)).requireSuccess()
         }
 
-    override suspend fun deletePost(postId: Long) =
+    override suspend fun deletePost(postId: Long): Result<Unit> =
         suspendRunCatching {
-            postService.deletePost(postId)
-            Unit
+            postService.deletePost(postId).requireSuccess()
         }
 }

@@ -19,14 +19,15 @@ class AuthRepositoryImpl(
     override suspend fun register(name: String, email: String, password: String) =
         userLocalDataSource.saveUser(name, email, password)
 
-    override suspend fun isCredentialMatched(email: String, password: String): Boolean {
-        val registeredEmail = userLocalDataSource.registeredEmail.first()
-        val registeredPassword = userLocalDataSource.registeredPassword.first()
+    override suspend fun isCredentialMatched(email: String, password: String): Result<Boolean> =
+        suspendRunCatching {
+            val registeredEmail = userLocalDataSource.registeredEmail.first()
+            val registeredPassword = userLocalDataSource.registeredPassword.first()
 
-        return registeredEmail != null &&
-                email == registeredEmail &&
-                password == registeredPassword
-    }
+            registeredEmail != null &&
+                    email == registeredEmail &&
+                    password == registeredPassword
+        }
 
     override suspend fun ensureAuthorizationCode(): Result<Unit> =
         suspendRunCatching {

@@ -48,7 +48,13 @@ class LoginViewModel(
         if (!state.loginEnabled) return
 
         viewModelScope.launch {
-            if (!authRepository.isCredentialMatched(state.email, state.password)) {
+            val isMatched = authRepository.isCredentialMatched(state.email, state.password)
+                .getOrElse {
+                    showToast("로그인 처리 중 문제가 생겼어요.")
+                    return@launch
+                }
+
+            if (!isMatched) {
                 showToast("이메일 또는 비밀번호가 올바르지 않아요.")
                 return@launch
             }
