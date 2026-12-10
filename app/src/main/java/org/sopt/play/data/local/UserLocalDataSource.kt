@@ -9,14 +9,21 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
 private val Context.userDataSource: DataStore<Preferences> by preferencesDataStore(name = "user_preferences")
 
-class UserLocalDataSource(context: Context) {
+class UserLocalDataSource(
+    context: Context,
+    scope: CoroutineScope,
+) {
     private val dataStore = context.applicationContext.userDataSource
     private val preferences: Flow<Preferences> = dataStore.data
         .catch { e ->
@@ -41,6 +48,12 @@ class UserLocalDataSource(context: Context) {
     val authorizationCode: Flow<String?> = preferences
         .map { it[Keys.AUTHORIZATION_CODE] }
         .distinctUntilChanged()
+
+    private val authorizationCodeCache: StateFlow<String?> =
+        authorizationCode.stateIn(scope, SharingStarted.Eagerly, initialValue = null)
+
+    val cachedAuthorizationCode: String?
+        get() = authorizationCodeCache.value
 
     suspend fun saveUser(name: String, email: String, password: String): Result<Unit> = runCatching {
         dataStore.edit { prefs ->

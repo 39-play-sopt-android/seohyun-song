@@ -2,6 +2,9 @@ package org.sopt.play.data.di
 
 import android.content.Context
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -20,9 +23,10 @@ import retrofit2.create
 
 class AppContainer(context: Context) {
     private val appContext = context.applicationContext
+    private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val userLocalDataSource by lazy {
-        UserLocalDataSource(appContext)
+        UserLocalDataSource(appContext, appScope)
     }
 
     private val json = Json { ignoreUnknownKeys = true }
