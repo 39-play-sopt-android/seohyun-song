@@ -24,13 +24,17 @@ fun PlaySoptButton(
     text: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
     type: PlaySoptButtonType = PlaySoptButtonType.PRIMARY,
 ) {
     val colors = PlaySoptTheme.colors
-    val (backgroundColor, textColor) = when (type) {
-        PlaySoptButtonType.PRIMARY -> colors.black to colors.gray1
-        PlaySoptButtonType.SECONDARY -> colors.gray1 to colors.gray5
-        PlaySoptButtonType.DISABLED -> colors.gray1 to colors.gray3
+    val (backgroundColor, textColor) = if (!enabled) {
+        colors.gray1 to colors.gray3
+    } else {
+        when (type) {
+            PlaySoptButtonType.PRIMARY -> colors.black to colors.gray1
+            PlaySoptButtonType.SECONDARY -> colors.gray1 to colors.gray5
+        }
     }
 
     Box(
@@ -38,7 +42,7 @@ fun PlaySoptButton(
             .clip(CircleShape)
             .background(color = backgroundColor)
             .noRippleClickable(
-                enabled = type != PlaySoptButtonType.DISABLED,
+                enabled = enabled,
                 onClick = onClick,
             )
             .padding(all = 16.dp),
@@ -71,6 +75,12 @@ private fun PlaySoptButtonPreview() {
                     type = type,
                 )
             }
+            PlaySoptButton(
+                text = "로그인",
+                onClick = {},
+                modifier = Modifier.fillMaxWidth(),
+                enabled = false,
+            )
         }
     }
 }

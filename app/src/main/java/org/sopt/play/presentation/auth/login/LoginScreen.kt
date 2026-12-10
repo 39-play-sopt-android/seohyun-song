@@ -35,7 +35,6 @@ import org.sopt.play.core.designsystem.component.button.PlaySoptButton
 import org.sopt.play.core.designsystem.component.textfield.PlaySoptTextField
 import org.sopt.play.core.designsystem.preview.FontScalePreviews
 import org.sopt.play.core.designsystem.theme.PlaySoptTheme
-import org.sopt.play.core.designsystem.type.PlaySoptButtonType
 import org.sopt.play.core.extensions.noRippleClickable
 import org.sopt.play.core.extensions.showToast
 
@@ -139,7 +138,7 @@ fun LoginScreen(
             text = "로그인",
             onClick = onLoginClick,
             modifier = Modifier.fillMaxWidth(),
-            type = if (uiState.loginEnabled) PlaySoptButtonType.PRIMARY else PlaySoptButtonType.DISABLED,
+            enabled = uiState.loginEnabled,
         )
 
         Spacer(modifier = Modifier.height(20.dp))

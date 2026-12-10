@@ -3,6 +3,7 @@ package org.sopt.play.core.designsystem.component.button
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -45,6 +46,7 @@ fun PlaySoptFloatingButton(
             painter = painterResource(R.drawable.ic_plus_28),
             contentDescription = null,
             tint = PlaySoptTheme.colors.white,
+            modifier = Modifier.size(28.dp),
         )
     }
 }

@@ -15,7 +15,6 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.sopt.play.core.designsystem.theme.PlaySoptTheme
@@ -50,14 +49,8 @@ fun PlaySoptBottomSheet(
 private fun BottomSheetDragHandle() {
     Box(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(top = 12.dp, bottom = 20.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Box(
-            modifier = Modifier
-                .size(width = 36.dp, height = 4.dp)
-                .background(color = PlaySoptTheme.colors.gray3, shape = CircleShape),
-        )
-    }
+            .padding(top = 12.dp, bottom = 20.dp)
+            .size(width = 36.dp, height = 4.dp)
+            .background(color = PlaySoptTheme.colors.gray3, shape = CircleShape),
+    )
 }

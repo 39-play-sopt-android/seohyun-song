@@ -52,46 +52,48 @@ fun PlaySoptSearchTextField(
     val borderColor = if (isFocused) PlaySoptTheme.colors.gray5 else PlaySoptTheme.colors.gray2
     val textStyle = PlaySoptTheme.typography.m18.copy(color = PlaySoptTheme.colors.gray5)
 
-    val decorator = TextFieldDecorator { innerTextField ->
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    color = PlaySoptTheme.colors.white,
-                    shape = RoundedCornerShape(12.dp),
-                )
-                .border(
-                    width = 2.dp,
-                    color = borderColor,
-                    shape = RoundedCornerShape(12.dp),
-                )
-                .padding(all = 16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(modifier = Modifier.weight(1f)) {
-                if (state.text.isEmpty()) {
-                    Text(
-                        text = placeholder,
-                        color = PlaySoptTheme.colors.gray2,
-                        style = PlaySoptTheme.typography.m18,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+    val decorator = remember(state, borderColor, placeholder, onSearch) {
+        TextFieldDecorator { innerTextField ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(
+                        color = PlaySoptTheme.colors.white,
+                        shape = RoundedCornerShape(12.dp),
                     )
+                    .border(
+                        width = 2.dp,
+                        color = borderColor,
+                        shape = RoundedCornerShape(12.dp),
+                    )
+                    .padding(all = 16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(modifier = Modifier.weight(1f)) {
+                    if (state.text.isEmpty()) {
+                        Text(
+                            text = placeholder,
+                            color = PlaySoptTheme.colors.gray2,
+                            style = PlaySoptTheme.typography.m18,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+
+                    innerTextField()
                 }
 
-                innerTextField()
+                Spacer(modifier = Modifier.width(10.dp))
+
+                Icon(
+                    painter = painterResource(R.drawable.ic_search_24),
+                    contentDescription = null,
+                    tint = PlaySoptTheme.colors.gray3,
+                    modifier = Modifier
+                        .size(24.dp)
+                        .noRippleClickable(onClick = onSearch),
+                )
             }
-
-            Spacer(modifier = Modifier.width(10.dp))
-
-            Icon(
-                painter = painterResource(R.drawable.ic_search_24),
-                contentDescription = null,
-                tint = PlaySoptTheme.colors.gray3,
-                modifier = Modifier
-                    .size(24.dp)
-                    .noRippleClickable(onClick = onSearch),
-            )
         }
     }
 

@@ -16,7 +16,6 @@ import org.sopt.play.core.designsystem.component.bottomsheet.PlaySoptBottomSheet
 import org.sopt.play.core.designsystem.component.button.PlaySoptButton
 import org.sopt.play.core.designsystem.component.textfield.PlaySoptTextField
 import org.sopt.play.core.designsystem.theme.PlaySoptTheme
-import org.sopt.play.core.designsystem.type.PlaySoptButtonType
 
 private const val TITLE_MAX_LENGTH = 20
 private const val CONTENT_MAX_LENGTH = 1000
@@ -57,7 +56,7 @@ fun PostBottomSheet(
             text = "완료",
             onClick = onCompleteClick,
             modifier = Modifier.fillMaxWidth(),
-            type = if (isCompleteEnabled) PlaySoptButtonType.PRIMARY else PlaySoptButtonType.DISABLED,
+            enabled = isCompleteEnabled,
         )
     }
 }
