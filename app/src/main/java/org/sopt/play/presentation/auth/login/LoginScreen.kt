@@ -136,9 +136,9 @@ fun LoginScreen(
 
         PlaySoptButton(
             text = "로그인",
-            enabled = uiState.loginEnabled,
             onClick = onLoginClick,
             modifier = Modifier.fillMaxWidth(),
+            enabled = uiState.loginEnabled,
         )
 
         Spacer(modifier = Modifier.height(20.dp))
