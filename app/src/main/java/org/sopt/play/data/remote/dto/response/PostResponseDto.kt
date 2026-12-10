@@ -10,5 +10,5 @@ data class PostResponseDto(
     @SerialName("content") val content: String,
     @SerialName("author") val author: String,
     @SerialName("createdAt") val createdAt: String,
-    @SerialName("updatedAt") val updatedAt: String? = null,
+    @SerialName("updatedAt") val updatedAt: String,
 )
