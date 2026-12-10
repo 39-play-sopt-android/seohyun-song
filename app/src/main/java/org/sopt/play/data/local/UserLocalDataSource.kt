@@ -17,6 +17,7 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import org.sopt.play.core.util.suspendRunCatching
 
 private val Context.userDataSource: DataStore<Preferences> by preferencesDataStore(name = "user_preferences")
 
@@ -55,7 +56,7 @@ class UserLocalDataSource(
     val cachedAuthorizationCode: String?
         get() = authorizationCodeCache.value
 
-    suspend fun saveUser(name: String, email: String, password: String): Result<Unit> = runCatching {
+    suspend fun saveUser(name: String, email: String, password: String): Result<Unit> = suspendRunCatching {
         dataStore.edit { prefs ->
             prefs[Keys.NAME] = name
             prefs[Keys.EMAIL] = email
@@ -64,11 +65,11 @@ class UserLocalDataSource(
         }
     }
 
-    suspend fun setAutoLogin(enabled: Boolean): Result<Unit> = runCatching {
+    suspend fun setAutoLogin(enabled: Boolean): Result<Unit> = suspendRunCatching {
         dataStore.edit { it[Keys.IS_AUTO_LOGIN] = enabled }
     }
 
-    suspend fun saveAuthorizationCode(code: String): Result<Unit> = runCatching {
+    suspend fun saveAuthorizationCode(code: String): Result<Unit> = suspendRunCatching {
         dataStore.edit { it[Keys.AUTHORIZATION_CODE] = code }
     }
 
