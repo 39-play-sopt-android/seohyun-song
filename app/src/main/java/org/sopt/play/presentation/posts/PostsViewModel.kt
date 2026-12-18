@@ -21,6 +21,7 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.sopt.play.data.model.PostModel
 import org.sopt.play.data.remote.serverMessage
 import org.sopt.play.data.repository.AuthRepository
 import org.sopt.play.data.repository.PostRepository
@@ -105,7 +106,7 @@ class PostsViewModel(
                 .onSuccess { page ->
                     _uiState.update {
                         it.copy(
-                            posts = page.posts.map { dto -> dto.toUiModel() },
+                            posts = page.posts.map(PostModel::toUiModel),
                             nextCursor = page.nextCursor,
                             hasNext = page.hasNext,
                             isLoading = false,
