@@ -14,9 +14,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import org.sopt.play.data.remote.serverMessage
 import org.sopt.play.data.repository.AuthRepository
 import org.sopt.play.presentation.di.appContainer
+import org.sopt.play.presentation.extensions.userMessageOr
 
 class LoginViewModel(
     private val authRepository: AuthRepository,
@@ -61,7 +61,7 @@ class LoginViewModel(
 
             authRepository.ensureAuthorizationCode()
                 .onFailure {
-                    showToast(it.serverMessage() ?: "인증 코드 발급에 실패했어요.")
+                    showToast(it.userMessageOr("인증 코드 발급에 실패했어요."))
                     return@launch
                 }
 
