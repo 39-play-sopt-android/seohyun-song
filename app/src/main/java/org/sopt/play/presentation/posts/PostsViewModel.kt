@@ -21,10 +21,11 @@ import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import org.sopt.play.data.remote.serverMessage
+import org.sopt.play.data.model.PostModel
 import org.sopt.play.data.repository.AuthRepository
 import org.sopt.play.data.repository.PostRepository
 import org.sopt.play.presentation.di.appContainer
+import org.sopt.play.presentation.extensions.userMessageOr
 import org.sopt.play.presentation.posts.model.PostSheetMode.Create
 import org.sopt.play.presentation.posts.model.PostSheetMode.Edit
 import org.sopt.play.presentation.posts.model.toUiModel
@@ -105,7 +106,7 @@ class PostsViewModel(
                 .onSuccess { page ->
                     _uiState.update {
                         it.copy(
-                            posts = page.posts.map { dto -> dto.toUiModel() },
+                            posts = page.posts.map(PostModel::toUiModel),
                             nextCursor = page.nextCursor,
                             hasNext = page.hasNext,
                             isLoading = false,
@@ -114,7 +115,7 @@ class PostsViewModel(
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(isLoading = false) }
-                    showToast(error.serverMessage() ?: "게시글을 불러오지 못했어요.")
+                    showToast(error.userMessageOr("게시글을 불러오지 못했어요."))
                 }
         }
     }
@@ -142,7 +143,7 @@ class PostsViewModel(
                 }
                 .onFailure { error ->
                     _uiState.update { it.copy(isLoadingMore = false) }
-                    showToast(error.serverMessage() ?: "게시글을 더 불러오지 못했어요.")
+                    showToast(error.userMessageOr("게시글을 더 불러오지 못했어요."))
                 }
         }
     }
@@ -222,7 +223,7 @@ class PostsViewModel(
                 }
                 .onFailure { error ->
                     val fallback = if (mode is Edit) "게시글 수정에 실패했어요." else "게시글 작성에 실패했어요."
-                    showToast(error.serverMessage() ?: fallback)
+                    showToast(error.userMessageOr(fallback))
                 }
         }
     }
@@ -239,7 +240,7 @@ class PostsViewModel(
         viewModelScope.launch {
             postRepository.deletePost(postId)
                 .onSuccess { refreshPosts() }
-                .onFailure { showToast(it.serverMessage() ?: "게시글 삭제에 실패했어요.") }
+                .onFailure { showToast(it.userMessageOr("게시글 삭제에 실패했어요.")) }
         }
     }
 

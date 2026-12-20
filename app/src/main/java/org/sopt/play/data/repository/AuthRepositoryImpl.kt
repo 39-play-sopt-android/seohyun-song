@@ -4,6 +4,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import org.sopt.play.core.util.suspendRunCatching
 import org.sopt.play.data.local.UserLocalDataSource
+import org.sopt.play.data.remote.apiCatching
 import org.sopt.play.data.remote.dto.request.AuthorizationCodeRequestDto
 import org.sopt.play.data.remote.requireData
 import org.sopt.play.data.remote.service.MemberService
@@ -30,8 +31,8 @@ class AuthRepositoryImpl(
         }
 
     override suspend fun ensureAuthorizationCode(): Result<Unit> =
-        suspendRunCatching {
-            if (userLocalDataSource.authorizationCode.first() != null) return@suspendRunCatching
+        apiCatching {
+            if (userLocalDataSource.authorizationCode.first() != null) return@apiCatching
 
             val code = memberService
                 .issueAuthorizationCode(AuthorizationCodeRequestDto(part = PART))
